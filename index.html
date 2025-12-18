@@ -14,6 +14,7 @@
             /* Darker base for Vanta */
             --bg-section: rgba(255, 255, 255, 0.05);
             --text-color: #f0f0f0;
+            --text-secondary: rgba(255, 255, 255, 0.8);
             --accent-color: #bc8bfd;
             /* Pastel Purple */
             --accent-glow: rgba(188, 139, 253, 0.5);
@@ -24,6 +25,8 @@
             --contact-btn-hover: rgba(255, 255, 255, 0.15);
             --shadow-color: rgba(0, 0, 0, 0.4);
             --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --head-gradient-start: #fff;
+            --card-bg: rgba(255, 255, 255, 0.02);
         }
 
         .dark-theme {
@@ -35,11 +38,18 @@
         /* Light Theme (optional override if user toggles) */
         body.light-mode {
             --bg-primary: #f0f2f5;
-            --bg-section: rgba(255, 255, 255, 0.6);
-            --text-color: #333;
+            --bg-section: rgba(255, 255, 255, 0.85);
+            /* More visible glass */
+            --text-color: #1a1a1a;
+            --text-secondary: #4a4a4a;
             --accent-color: #6c5ce7;
             --highlight-color: #0984e3;
             --shadow-color: rgba(0, 0, 0, 0.1);
+            --head-gradient-start: #2d3436;
+            --card-bg: #ffffff;
+            --glass-border: 1px solid rgba(0, 0, 0, 0.05);
+            --contact-btn-bg: rgba(0, 0, 0, 0.05);
+            --contact-btn-border: rgba(0, 0, 0, 0.1);
         }
 
         /* --- GLOBAL STYLES --- */
@@ -175,7 +185,7 @@
         h1 {
             font-size: 3.5em;
             margin-bottom: 15px;
-            background: linear-gradient(to right, #fff, var(--accent-color));
+            background: linear-gradient(to right, var(--head-gradient-start), var(--accent-color));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             font-weight: 700;
@@ -250,13 +260,13 @@
 
         /* --- GLASSMORPHISM CARDS --- */
         .section {
-            background: rgba(255, 255, 255, 0.03);
+            background: var(--bg-section);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-radius: 24px;
             padding: 50px;
             margin-bottom: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: var(--glass-border);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
             /* Handle 3D Tilt Context */
             transform-style: preserve-3d;
@@ -289,11 +299,11 @@
         }
 
         .stat-card {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--card-bg);
             padding: 30px;
             border-radius: 20px;
             text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: var(--glass-border);
             /* 3D push effect for content */
             transform-style: preserve-3d;
         }
@@ -325,10 +335,10 @@
         }
 
         .skill-category {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--card-bg);
             padding: 30px;
             border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: var(--glass-border);
             transform-style: preserve-3d;
         }
 
@@ -363,11 +373,11 @@
 
         /* --- PROJECTS --- */
         .project-card {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--card-bg);
             padding: 40px;
             border-radius: 24px;
             margin-bottom: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: var(--glass-border);
             transform-style: preserve-3d;
             position: relative;
             overflow: hidden;
@@ -394,7 +404,7 @@
         .project-title {
             font-size: 1.8em;
             margin-bottom: 10px;
-            color: #fff;
+            color: var(--text-color);
         }
 
         .project-tech {
@@ -407,7 +417,7 @@
             padding: 8px 0;
             padding-left: 25px;
             position: relative;
-            color: rgba(255, 255, 255, 0.8);
+            color: var(--text-secondary);
         }
 
         .project-points li::before {
@@ -434,11 +444,11 @@
         /* --- EDUCATION & CERTS --- */
         .education-item,
         .cert-item {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--card-bg);
             padding: 25px;
             border-radius: 15px;
             margin-bottom: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: var(--glass-border);
             transition: 0.3s;
         }
 
